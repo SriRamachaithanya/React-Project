@@ -338,7 +338,7 @@ function Island({ scene, isDay, windSpeed, turn }) {
 
   // Right of the text on a computer, under it on a phone.
   const scale = wide ? Math.min(width / 14.5, height / 9.6) : Math.min(width / 6.9, height / 12);
-  const position = wide ? [width * 0.2, height * 0.035, 0] : [0, -height * 0.29, 0];
+  const position = wide ? [width * 0.2, height * 0.035, 0] : [0, -height * 0.34, 0];
 
   useFrame(({ clock }, delta) => {
     const ease = 1 - Math.exp(-Math.min(delta, 0.1) * 5);
