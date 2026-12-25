@@ -1,74 +1,56 @@
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import  "./SearchBox.css";
+import "./SearchBox.css";
 import { useState } from 'react';
 
-export default function SearchBox({updateInfo}){
-    
-    let [city,setCity] = useState("");
-    let [error,setError] = useState(false);
+async function getWeatherInfo(city) {
+    const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
+    const data = await response.json().catch(() => null);
 
-    const API_URL="https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY="789fd51978dc6fdf1ecf991e680c0052";
-    let getWeatherInfo=async()=>{
-
-     try{
-
-       let response= await fetch (`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
-       let jsonResponse=await response.json();
-       console.log(jsonResponse);
-       let result={
-        city:city,
-        temp: jsonResponse.main.temp,
-        tempMin: jsonResponse.main.temp_min,
-        tempMax: jsonResponse.main.temp_max,
-        humidity: jsonResponse.main.humidity,
-        feelsLike: jsonResponse.main.feels_like,
-        weather: jsonResponse.weather[0].description,
-       };
-       console.log(result);
-       return result;
-    }catch(err){
-        throw err;
+    if (!response.ok || !data) {
+        throw new Error(data?.error || "Something went wrong. Please try again.");
     }
+    return data;
+}
 
+export default function SearchBox({ updateInfo }) {
+    const [city, setCity] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (evt) => {
+        evt.preventDefault();
+        setError("");
+        setLoading(true);
+
+        try {
+            updateInfo(await getWeatherInfo(city));
+            setCity("");
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
     };
 
-        let handleChange=(evt)=>{
-            setCity(evt.target.value);
-        } ;
-
-        let handleSubmit=async(evt)=>{
-            try{
-                evt.preventDefault();
-                console.log(city);
-                setCity("");
-               let newInfo=await getWeatherInfo();
-               updateInfo(newInfo);
-
-            }catch (err){
-                setError(true);
-            }
-           
-        };
-    return(
+    return (
         <div className="SearchBox">
-            
-            <form onSubmit={handleSubmit} >
-                <TextField id="city"
-                 label="City Name " 
-                variant="outlined"
-                 required 
-                 value={city}
-                 onChange={handleChange}/>
-                <br></br>
-                <br></br>
-                <Button variant="contained" type="submit">
-                     Search 
+            <form onSubmit={handleSubmit}>
+                <TextField
+                    id="city"
+                    label="City Name"
+                    variant="outlined"
+                    required
+                    value={city}
+                    onChange={(evt) => setCity(evt.target.value)}
+                />
+                <br />
+                <br />
+                <Button variant="contained" type="submit" disabled={loading}>
+                    {loading ? "Searching..." : "Search"}
                 </Button>
-                {error &&<p style={{color:"red"}}>No such place Exits</p>}
+                {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
             </form>
         </div>
-    )
-
+    );
 }

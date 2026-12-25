@@ -1,12 +1,32 @@
-# React + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app that shows the current weather for any city, using the OpenWeather API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Search by city name
+- Temperature, minimum, maximum, humidity and "feels like" values
+- Picture and icon that change with the weather
+- Clear messages while searching and when a city is not found
+- The API key stays on the server and is never sent to the browser
 
-## Expanding the ESLint configuration
+## Run it on your computer
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Install the packages: `npm install`
+2. Copy `.env.example` to `.env`
+3. Put your OpenWeather key in `.env`. Never commit this file.
+4. Start the app: `npm run dev`
+
+## Put it online with Vercel
+
+1. Import this repository in Vercel.
+2. Add `OPENWEATHER_API_KEY` under Settings > Environment Variables.
+3. Deploy.
+
+## How it works
+
+- `src/SearchBox.jsx` sends the city name to `/api/weather`.
+- `api/weather.js` runs on the server, adds the secret key and calls OpenWeather.
+- `src/InfoBox.jsx` shows the result.
+
+Built with React, Vite and Material UI.

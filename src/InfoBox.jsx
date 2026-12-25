@@ -2,7 +2,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
-import "./infoBox.css";
+import "./InfoBox.css";
 import ThunderstormIcon from '@mui/icons-material/Thunderstorm';
 import AcUnitIcon from '@mui/icons-material/AcUnit';
 import SunnyIcon from '@mui/icons-material/Sunny';
@@ -42,7 +42,7 @@ export default function InfoBox({info}){
           ?HOT_URL
           :COLD_URL
         }
-        title="green iguana"
+        title={info.weather}
       />
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
@@ -55,11 +55,11 @@ export default function InfoBox({info}){
           }
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }} component={"span"}>
-        <p>Tempature={info.temp}&deg;C</p>
-        <p>Humidity={info.humidity}</p>
-        <p>Min Temp={info.tempMin}&deg;C</p>
-        <p>Max Temp={info.tempMax}&deg;C</p>
-        <p>The weather can be described as <i> {info.weather}</i> feels like {info.feelsLike}&deg;C</p>
+        <p>Temperature: {info.temp}&deg;C</p>
+        <p>Humidity: {info.humidity}%</p>
+        <p>Min Temp: {info.tempMin}&deg;C</p>
+        <p>Max Temp: {info.tempMax}&deg;C</p>
+        <p>The weather can be described as <i> {info.weather}</i> and feels like {info.feelsLike}&deg;C</p>
          
         </Typography>
       </CardContent>
